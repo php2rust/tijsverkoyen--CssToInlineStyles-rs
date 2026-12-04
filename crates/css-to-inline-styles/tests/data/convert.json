@@ -1,0 +1,860 @@
+[
+    {
+        "name": "selector *",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "* { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\" style=\"color: red;\">\n<head style=\"color: red;\"><title style=\"color: red;\">T</title></head>\n<body style=\"color: red;\">\n<div id=\"main\" class=\"box wide\" data-x=\"1\" style=\"color: red;\">\n<h1 class=\"title\" style=\"color: red;\">Title</h1>\n<p class=\"intro first\" style=\"color: red;\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\" style=\"color: red;\">link</a> <em style=\"color: red;\">em</em></p>\n<p style=\"color: red;\">Two</p>\n<p class=\"last\" style=\"color: red;\">Three <span style=\"color: red;\"></span></p>\n<ul style=\"color: red;\">\n<li style=\"color: red;\">a</li>\n<li class=\"odd\" style=\"color: red;\">b</li>\n<li style=\"color: red;\">c</li>\n<li lang=\"fr\" style=\"color: red;\">d</li>\n</ul>\n<form style=\"color: red;\">\n<input type=\"checkbox\" checked style=\"color: red;\"><input type=\"text\" disabled style=\"color: red;\"><option selected style=\"color: red;\">o</option>\n</form>\n<table style=\"color: red;\"><tr style=\"color: red;\">\n<td style=\"color: red;\">1</td>\n<td style=\"color: red;\">2</td>\n</tr></table>\n</div>\n<p style=\"color: red;\">Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector div",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "div { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\" style=\"color: red;\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector DIV",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "DIV { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\" style=\"color: red;\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector div p",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "div p { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\" style=\"color: red;\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p style=\"color: red;\">Two</p>\n<p class=\"last\" style=\"color: red;\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector div > p",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "div > p { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\" style=\"color: red;\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p style=\"color: red;\">Two</p>\n<p class=\"last\" style=\"color: red;\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector h1 + p",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "h1 + p { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\" style=\"color: red;\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector h1 ~ p",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "h1 ~ p { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\" style=\"color: red;\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p style=\"color: red;\">Two</p>\n<p class=\"last\" style=\"color: red;\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p + p",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p + p { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p style=\"color: red;\">Two</p>\n<p class=\"last\" style=\"color: red;\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector #main",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "#main { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\" style=\"color: red;\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector div#main",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "div#main { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\" style=\"color: red;\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector .box",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": ".box { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\" style=\"color: red;\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector .box.wide",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": ".box.wide { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\" style=\"color: red;\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p.intro",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p.intro { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\" style=\"color: red;\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector .intro.first",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": ".intro.first { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\" style=\"color: red;\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector [data-x]",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "[data-x] { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\" style=\"color: red;\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector [data-x=\"1\"]",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "[data-x=\"1\"] { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\" style=\"color: red;\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector [class~=wide]",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "[class~=wide] { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\" style=\"color: red;\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector [hreflang|=en]",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "[hreflang|=en] { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\" style=\"color: red;\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector [href^=http]",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "[href^=http] { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\" style=\"color: red;\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector [href$=\".pdf\"]",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "[href$=\".pdf\"] { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\" style=\"color: red;\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector [href*=example]",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "[href*=example] { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\" style=\"color: red;\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p:first-child",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p:first-child { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p:last-child",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p:last-child { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p style=\"color: red;\">Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector li:nth-child(2n+1)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "li:nth-child(2n+1) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li style=\"color: red;\">a</li>\n<li class=\"odd\">b</li>\n<li style=\"color: red;\">c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector li:nth-child(odd)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "li:nth-child(odd) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li style=\"color: red;\">a</li>\n<li class=\"odd\">b</li>\n<li style=\"color: red;\">c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector li:nth-child(even)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "li:nth-child(even) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\" style=\"color: red;\">b</li>\n<li>c</li>\n<li lang=\"fr\" style=\"color: red;\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector li:nth-child(2)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "li:nth-child(2) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\" style=\"color: red;\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector li:nth-last-child(1)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "li:nth-last-child(1) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\" style=\"color: red;\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p:nth-of-type(2)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p:nth-of-type(2) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p style=\"color: red;\">Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p:nth-last-of-type(1)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p:nth-last-of-type(1) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\" style=\"color: red;\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p style=\"color: red;\">Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p:first-of-type",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p:first-of-type { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\" style=\"color: red;\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p style=\"color: red;\">Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p:last-of-type",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p:last-of-type { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\" style=\"color: red;\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p style=\"color: red;\">Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector em:only-child",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "em:only-child { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector span:only-of-type",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "span:only-of-type { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span style=\"color: red;\"></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector span:empty",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "span:empty { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span style=\"color: red;\"></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p:not(.intro)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p:not(.intro) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p style=\"color: red;\">Two</p>\n<p class=\"last\" style=\"color: red;\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p style=\"color: red;\">Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector input:checked",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "input:checked { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked style=\"color: red;\"><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector input:disabled",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "input:disabled { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled style=\"color: red;\"><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector input:enabled",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "input:enabled { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked style=\"color: red;\"><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector option:selected",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "option:selected { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected style=\"color: red;\">o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector a:link",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "a:link { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\" style=\"color: red;\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector :root",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": ":root { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\" style=\"color: red;\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector li:lang(fr)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "li:lang(fr) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\" style=\"color: red;\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector html:lang(en)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "html:lang(en) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\" style=\"color: red;\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p:hover",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p:hover { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p::before",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p::before { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p:first-line",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p:first-line { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector td:nth-child(2)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "td:nth-child(2) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td style=\"color: red;\">2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector tr td",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "tr td { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td style=\"color: red;\">1</td>\n<td style=\"color: red;\">2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector tbody > tr",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "tbody > tr { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector body > p",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "body > p { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p style=\"color: red;\">Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector ul li:first-child",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "ul li:first-child { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li style=\"color: red;\">a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector :is(h1, em)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": ":is(h1, em) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector :where(h1)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": ":where(h1) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\" style=\"color: red;\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector div :not(p)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "div :not(p) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\" style=\"color: red;\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\" style=\"color: red;\">link</a> <em style=\"color: red;\">em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span style=\"color: red;\"></span></p>\n<ul style=\"color: red;\">\n<li style=\"color: red;\">a</li>\n<li class=\"odd\" style=\"color: red;\">b</li>\n<li style=\"color: red;\">c</li>\n<li lang=\"fr\" style=\"color: red;\">d</li>\n</ul>\n<form style=\"color: red;\">\n<input type=\"checkbox\" checked style=\"color: red;\"><input type=\"text\" disabled style=\"color: red;\"><option selected style=\"color: red;\">o</option>\n</form>\n<table style=\"color: red;\"><tr style=\"color: red;\">\n<td style=\"color: red;\">1</td>\n<td style=\"color: red;\">2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p:has(a)",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p:has(a) { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\" style=\"color: red;\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector ",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": " { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\" style=\"color: red;\">\n<head style=\"color: red;\"><title style=\"color: red;\">T</title></head>\n<body style=\"color: red;\">\n<div id=\"main\" class=\"box wide\" data-x=\"1\" style=\"color: red;\">\n<h1 class=\"title\" style=\"color: red;\">Title</h1>\n<p class=\"intro first\" style=\"color: red;\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\" style=\"color: red;\">link</a> <em style=\"color: red;\">em</em></p>\n<p style=\"color: red;\">Two</p>\n<p class=\"last\" style=\"color: red;\">Three <span style=\"color: red;\"></span></p>\n<ul style=\"color: red;\">\n<li style=\"color: red;\">a</li>\n<li class=\"odd\" style=\"color: red;\">b</li>\n<li style=\"color: red;\">c</li>\n<li lang=\"fr\" style=\"color: red;\">d</li>\n</ul>\n<form style=\"color: red;\">\n<input type=\"checkbox\" checked style=\"color: red;\"><input type=\"text\" disabled style=\"color: red;\"><option selected style=\"color: red;\">o</option>\n</form>\n<table style=\"color: red;\"><tr style=\"color: red;\">\n<td style=\"color: red;\">1</td>\n<td style=\"color: red;\">2</td>\n</tr></table>\n</div>\n<p style=\"color: red;\">Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p,",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p, { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\" style=\"color: red;\">\n<head style=\"color: red;\"><title style=\"color: red;\">T</title></head>\n<body style=\"color: red;\">\n<div id=\"main\" class=\"box wide\" data-x=\"1\" style=\"color: red;\">\n<h1 class=\"title\" style=\"color: red;\">Title</h1>\n<p class=\"intro first\" style=\"color: red;\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\" style=\"color: red;\">link</a> <em style=\"color: red;\">em</em></p>\n<p style=\"color: red;\">Two</p>\n<p class=\"last\" style=\"color: red;\">Three <span style=\"color: red;\"></span></p>\n<ul style=\"color: red;\">\n<li style=\"color: red;\">a</li>\n<li class=\"odd\" style=\"color: red;\">b</li>\n<li style=\"color: red;\">c</li>\n<li lang=\"fr\" style=\"color: red;\">d</li>\n</ul>\n<form style=\"color: red;\">\n<input type=\"checkbox\" checked style=\"color: red;\"><input type=\"text\" disabled style=\"color: red;\"><option selected style=\"color: red;\">o</option>\n</form>\n<table style=\"color: red;\"><tr style=\"color: red;\">\n<td style=\"color: red;\">1</td>\n<td style=\"color: red;\">2</td>\n</tr></table>\n</div>\n<p style=\"color: red;\">Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p&@*$%&",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p&@*$%& { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector #",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "# { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector .1a",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": ".1a { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector p[",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "p[ { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "selector a[href=\"http://example.com/a.pdf\"]",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><div id=\"main\" class=\"box wide\" data-x=\"1\"><h1 class=\"title\">Title</h1><p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\">link</a> <em>em</em></p><p>Two</p><p class=\"last\">Three <span></span></p><ul><li>a</li><li class=\"odd\">b</li><li>c</li><li lang=\"fr\">d</li></ul><form><input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option></form><table><tr><td>1</td><td>2</td></tr></table></div><p>Outside</p></body></html>",
+        "css": "a[href=\"http://example.com/a.pdf\"] { color: red; }",
+        "result": "<!doctype html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body>\n<div id=\"main\" class=\"box wide\" data-x=\"1\">\n<h1 class=\"title\">Title</h1>\n<p class=\"intro first\">One <a href=\"http://example.com/a.pdf\" hreflang=\"en-US\" style=\"color: red;\">link</a> <em>em</em></p>\n<p>Two</p>\n<p class=\"last\">Three <span></span></p>\n<ul>\n<li>a</li>\n<li class=\"odd\">b</li>\n<li>c</li>\n<li lang=\"fr\">d</li>\n</ul>\n<form>\n<input type=\"checkbox\" checked><input type=\"text\" disabled><option selected>o</option>\n</form>\n<table><tr>\n<td>1</td>\n<td>2</td>\n</tr></table>\n</div>\n<p>Outside</p>\n</body>\n</html>"
+    },
+    {
+        "name": "later rule wins",
+        "html": "<p>x</p>",
+        "css": "p { color: red; } p { color: blue; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: blue;\">x</p></body></html>"
+    },
+    {
+        "name": "class beats element",
+        "html": "<p class=\"a\">x</p>",
+        "css": ".a { color: red; } p { color: blue; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p class=\"a\" style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "id beats class",
+        "html": "<p class=\"a\" id=\"b\">x</p>",
+        "css": "#b { color: red; } .a { color: blue; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p class=\"a\" id=\"b\" style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "important beats specificity",
+        "html": "<p class=\"a\">x</p>",
+        "css": "p { color: red !important; } .a { color: blue; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p class=\"a\" style=\"color: red !important;\">x</p></body></html>"
+    },
+    {
+        "name": "IMPORTANT in capitals",
+        "html": "<p class=\"a\">x</p>",
+        "css": "p { color: red !IMPORTANT; } .a { color: blue; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p class=\"a\" style=\"color: red !IMPORTANT;\">x</p></body></html>"
+    },
+    {
+        "name": "two importants",
+        "html": "<p class=\"a\">x</p>",
+        "css": ".a { color: red !important; } p { color: blue !important; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p class=\"a\" style=\"color: red !important;\">x</p></body></html>"
+    },
+    {
+        "name": "inline style kept",
+        "html": "<p style=\"color: green\">x</p>",
+        "css": "p { color: red; margin: 0 }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"margin: 0; color: green;\">x</p></body></html>"
+    },
+    {
+        "name": "inline style with comment",
+        "html": "<p style=\"color: green; /* c */ margin: 1px;\">x</p>",
+        "css": "p { padding: 0 }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"padding: 0; color: green; margin: 1px;\">x</p></body></html>"
+    },
+    {
+        "name": "inline style duplicate",
+        "html": "<p style=\"color: green; color: blue\">x</p>",
+        "css": "p { margin: 0 }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"margin: 0; color: blue;\">x</p></body></html>"
+    },
+    {
+        "name": "inline style uppercase attribute",
+        "html": "<p STYLE=\"color: green\">x</p>",
+        "css": "p { margin: 0 }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"margin: 0; color: green;\">x</p></body></html>"
+    },
+    {
+        "name": "inline style without value",
+        "html": "<p style>x</p>",
+        "css": "p { margin: 0 }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"margin: 0;\">x</p></body></html>"
+    },
+    {
+        "name": "inline style without declarations",
+        "html": "<p style=\"nonsense\">x</p>",
+        "css": "p { margin: 0 }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"margin: 0;\">x</p></body></html>"
+    },
+    {
+        "name": "property moved to the end",
+        "html": "<p class=\"a\">x</p>",
+        "css": "p { color: red; margin: 0; } .a { color: blue; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p class=\"a\" style=\"margin: 0; color: blue;\">x</p></body></html>"
+    },
+    {
+        "name": "selector list",
+        "html": "<h1>a</h1><h2>b</h2>",
+        "css": "h1, h2 { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body>\n<h1 style=\"color: red;\">a</h1>\n<h2 style=\"color: red;\">b</h2>\n</body></html>"
+    },
+    {
+        "name": "selector list order",
+        "html": "<h1 class=\"x\">a</h1>",
+        "css": "h1, .x { color: red; } h1 { color: blue; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><h1 class=\"x\" style=\"color: red;\">a</h1></body></html>"
+    },
+    {
+        "name": "style tag then css",
+        "html": "<style>p { color: red; }</style><p>x</p>",
+        "css": "p { color: blue; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html>\n<head><style>p { color: red; }</style></head>\n<body><p style=\"color: blue;\">x</p></body>\n</html>"
+    },
+    {
+        "name": "css then style tag order",
+        "html": "<style>p { color: red; } p { margin: 1px; }</style><p>x</p>",
+        "css": "p { margin: 2px; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html>\n<head><style>p { color: red; } p { margin: 1px; }</style></head>\n<body><p style=\"color: red; margin: 1px;\">x</p></body>\n</html>"
+    },
+    {
+        "name": "style tag only",
+        "html": "<style>p { color: red; }</style><p>x</p>",
+        "css": null,
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html>\n<head><style>p { color: red; }</style></head>\n<body><p style=\"color: red;\">x</p></body>\n</html>"
+    },
+    {
+        "name": "style tag in body",
+        "html": "<p>x</p><style type=\"text/css\">p { color: red; }</style>",
+        "css": null,
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body>\n<p style=\"color: red;\">x</p>\n<style type=\"text/css\">p { color: red; }</style>\n</body></html>"
+    },
+    {
+        "name": "style tag in comment",
+        "html": "<!-- <style>p { color: red; }</style> --><p>x</p>",
+        "css": null,
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<!-- <style>p { color: red; }</style> -->\n<html><body><p>x</p></body></html>"
+    },
+    {
+        "name": "style tag uppercase",
+        "html": "<STYLE>p { color: red; }</STYLE><p>x</p>",
+        "css": null,
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html>\n<head><style>p { color: red; }</style></head>\n<body><p style=\"color: red;\">x</p></body>\n</html>"
+    },
+    {
+        "name": "stylesheet tag",
+        "html": "<stylesheet>p { color: red; }</stylesheet><p>x</p>",
+        "css": null,
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body>\n<stylesheet>p { color: red; }</stylesheet><p>x</p>\n</body></html>"
+    },
+    {
+        "name": "two style tags",
+        "html": "<style>p { color: red; }</style><style>p { margin: 0; }</style><p>x</p>",
+        "css": null,
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html>\n<head>\n<style>p { color: red; }</style>\n<style>p { margin: 0; }</style>\n</head>\n<body><p style=\"color: red; margin: 0;\">x</p></body>\n</html>"
+    },
+    {
+        "name": "charset",
+        "html": "<p>x</p>",
+        "css": "@charset \"UTF-8\"; p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "media",
+        "html": "<p>x</p>",
+        "css": "@media screen { p { color: blue; } } p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "media nested braces",
+        "html": "<p>x</p>",
+        "css": "@media print { p { color: blue; } a { b: c; } } p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "font-face",
+        "html": "<p>x</p>",
+        "css": "@font-face { font-family: X; src: url(x.woff); } p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "import",
+        "html": "<p>x</p>",
+        "css": "@import url(x.css); p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p>x</p></body></html>"
+    },
+    {
+        "name": "comments",
+        "html": "<p>x</p>",
+        "css": "/* a */ p /* b */ { color: /* c */ red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "double quotes",
+        "html": "<p>x</p>",
+        "css": "p { font-family: \"Times New Roman\"; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"font-family: 'Times New Roman';\">x</p></body></html>"
+    },
+    {
+        "name": "single quotes",
+        "html": "<p>x</p>",
+        "css": "p { font-family: 'Times New Roman'; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"font-family: 'Times New Roman';\">x</p></body></html>"
+    },
+    {
+        "name": "url with quotes",
+        "html": "<p>x</p>",
+        "css": "p { background: url(\"a;b.png\"); }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"background: url('a;\">x</p></body></html>"
+    },
+    {
+        "name": "base64",
+        "html": "<p>x</p>",
+        "css": "p { background: url(data:image/png;base64,iVBORw0KGgo=); color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"background: url(data:image/png;base64,iVBORw0KGgo=); color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "empty value",
+        "html": "<p>x</p>",
+        "css": "p { color: ; margin: 0; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"margin: 0;\">x</p></body></html>"
+    },
+    {
+        "name": "no colon",
+        "html": "<p>x</p>",
+        "css": "p { color; margin: 0; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"margin: 0;\">x</p></body></html>"
+    },
+    {
+        "name": "colon in value",
+        "html": "<p>x</p>",
+        "css": "p { background: url(http://x/y.png); }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"background: url(http://x/y.png);\">x</p></body></html>"
+    },
+    {
+        "name": "no semicolon",
+        "html": "<p>x</p>",
+        "css": "p { color: red }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "many semicolons",
+        "html": "<p>x</p>",
+        "css": "p { color: red;;; margin: 0;; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red; margin: 0;\">x</p></body></html>"
+    },
+    {
+        "name": "empty rule",
+        "html": "<p>x</p>",
+        "css": "p {}",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p>x</p></body></html>"
+    },
+    {
+        "name": "stray brace",
+        "html": "<p>x</p>",
+        "css": "} p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "missing brace",
+        "html": "<p>x</p>",
+        "css": "p { color: red;",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "two open braces",
+        "html": "<p>x</p>",
+        "css": "p { color: red; { margin: 0; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "tabs and newlines",
+        "html": "<p>x</p>",
+        "css": "p\t{\r\n\tcolor:\tred;\n}",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "whitespace runs",
+        "html": "<p>x</p>",
+        "css": "p    {   color:    red   ; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "uppercase property",
+        "html": "<p>x</p>",
+        "css": "p { COLOR: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"COLOR: red;\">x</p></body></html>"
+    },
+    {
+        "name": "empty css",
+        "html": "<p>x</p>",
+        "css": "",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p>x</p></body></html>"
+    },
+    {
+        "name": "whitespace css",
+        "html": "<p>x</p>",
+        "css": "  \n ",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p>x</p></body></html>"
+    },
+    {
+        "name": "text only",
+        "html": "hello",
+        "css": "p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">hello</p></body></html>"
+    },
+    {
+        "name": "fragment",
+        "html": "<div><p>x</div>",
+        "css": "p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><div><p style=\"color: red;\">x</p></div></body></html>"
+    },
+    {
+        "name": "html4 doctype",
+        "html": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\"><html><body><p>x</p></body></html>",
+        "css": "p { color: red; }",
+        "result": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "xhtml doctype",
+        "html": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><html xmlns=\"http://www.w3.org/1999/xhtml\"><body><p>x</p></body></html>",
+        "css": "p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\"><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "lowercase doctype",
+        "html": "<!doctype html><p>x</p>",
+        "css": "p { color: red; }",
+        "result": "<!doctype html>\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "doctype with comment",
+        "html": "<!DOCTYPE html><!-- c --><html><body><p>x</p></body></html>",
+        "css": "p { color: red; }",
+        "result": "<!DOCTYPE html>\n<!-- c -->\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "comment after html",
+        "html": "<html><body><p>x</p></body></html><!-- after -->",
+        "css": "p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<!-- after -->\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "comment only",
+        "html": "<!-- c -->",
+        "css": "p { color: red; }",
+        "error": "RuntimeException: Failed to get HTML from empty document."
+    },
+    {
+        "name": "whitespace only",
+        "html": "   ",
+        "css": "p { color: red; }",
+        "error": "RuntimeException: Failed to get HTML from empty document."
+    },
+    {
+        "name": "empty html",
+        "html": "",
+        "css": "p { color: red; }",
+        "error": "ValueError: DOMDocument::loadHTML(): Argument #1 ($source) must not be empty"
+    },
+    {
+        "name": "script",
+        "html": "<script>var a = \"<p>\";</script><p>x</p>",
+        "css": "p { color: red; } script { display: none; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html>\n<head><script style=\"display: none;\">var a = \"<p>\";</script></head>\n<body><p style=\"color: red;\">x</p></body>\n</html>"
+    },
+    {
+        "name": "table",
+        "html": "<table><tr><td>a</td></tr></table>",
+        "css": "tbody { color: red; } td { margin: 0; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><table><tr><td style=\"margin: 0;\">a</td></tr></table></body></html>"
+    },
+    {
+        "name": "implied body",
+        "html": "<p>a<p>b",
+        "css": "p { color: red; } body { margin: 0; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body style=\"margin: 0;\">\n<p style=\"color: red;\">a</p>\n<p style=\"color: red;\">b</p>\n</body></html>"
+    },
+    {
+        "name": "attribute without value",
+        "html": "<input disabled>",
+        "css": "input { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><input disabled style=\"color: red;\"></body></html>"
+    },
+    {
+        "name": "entities",
+        "html": "<p title=\"a &amp; b\">&copy; &lt; &#233;</p>",
+        "css": "[title=\"a & b\"] { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p title=\"a &amp; b\" style=\"color: red;\">© &lt; é</p></body></html>"
+    },
+    {
+        "name": "non-ASCII class",
+        "html": "<p class=\"café\">x</p>",
+        "css": ".café { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p class=\"café\" style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "non-ASCII value",
+        "html": "<p>x</p>",
+        "css": "p { font-family: Ünïcödé; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"font-family: Ünïcödé;\">x</p></body></html>"
+    },
+    {
+        "name": "non-ASCII text",
+        "html": "<p>Žluťoučký kůň</p>",
+        "css": "p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">Žluťoučký kůň</p></body></html>"
+    },
+    {
+        "name": "invalid UTF-8 text",
+        "html": {
+            "hex": "3c703e61ff623c2f703e"
+        },
+        "css": "p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">a?b</p></body></html>"
+    },
+    {
+        "name": "invalid UTF-8 css",
+        "html": "<p>x</p>",
+        "css": {
+            "hex": "70207b20666f6e742d66616d696c793a2061ff623b207d"
+        },
+        "result": {
+            "hex": "3c21444f43545950452068746d6c205055424c494320222d2f2f5733432f2f4454442048544d4c20342e30205472616e736974696f6e616c2f2f454e222022687474703a2f2f7777772e77332e6f72672f54522f5245432d68746d6c34302f6c6f6f73652e647464223e0a3c68746d6c3e3c626f64793e3c70207374796c653d22666f6e742d66616d696c793a2061ff623b223e783c2f703e3c2f626f64793e3c2f68746d6c3e"
+        }
+    },
+    {
+        "name": "meta charset",
+        "html": "<html><head><meta charset=\"iso-8859-1\"></head><body><p>é</p></body></html>",
+        "css": "p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html>\n<head><meta charset=\"iso-8859-1\"></head>\n<body><p style=\"color: red;\">é</p></body>\n</html>"
+    },
+    {
+        "name": "meta http-equiv",
+        "html": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body><p>é</p></body></html>",
+        "css": "p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html>\n<head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head>\n<body><p style=\"color: red;\">é</p></body>\n</html>"
+    },
+    {
+        "name": "xml declaration",
+        "html": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><html><body><p>x</p></body></html>",
+        "css": "p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "processing instruction",
+        "html": "<?php echo 1; ?><p>x</p>",
+        "css": "p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<?php echo 1; ?>\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "uppercase tags",
+        "html": "<DIV><P CLASS=\"A\">x</P></DIV>",
+        "css": "div p.A { color: red; } .a { margin: 0; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><div><p class=\"A\" style=\"color: red;\">x</p></div></body></html>"
+    },
+    {
+        "name": "nested formatting",
+        "html": "<p><b><i>x</b></i></p>",
+        "css": "i { color: red; } b i { margin: 0; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p><b><i style=\"color: red; margin: 0;\">x</i></b></p></body></html>"
+    },
+    {
+        "name": "unknown tag",
+        "html": "<custom-el>x</custom-el>",
+        "css": "custom-el { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><custom-el style=\"color: red;\">x</custom-el></body></html>"
+    },
+    {
+        "name": "namespaced tag",
+        "html": "<o:p>x</o:p>",
+        "css": "p { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><p style=\"color: red;\">x</p></body></html>"
+    },
+    {
+        "name": "svg",
+        "html": "<svg><circle r=\"1\"/></svg>",
+        "css": "circle { fill: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><svg><circle r=\"1\" style=\"fill: red;\"></circle></svg></body></html>"
+    },
+    {
+        "name": "formatOutput blocks",
+        "html": "<div><p>a</p><ul><li>b</li></ul></div><span>c</span>",
+        "css": "li { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body>\n<div>\n<p>a</p>\n<ul><li style=\"color: red;\">b</li></ul>\n</div>\n<span>c</span>\n</body></html>"
+    },
+    {
+        "name": "pre",
+        "html": "<pre>  a\n  b</pre>",
+        "css": "pre { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><pre style=\"color: red;\">  a\n  b</pre></body></html>"
+    },
+    {
+        "name": "textarea",
+        "html": "<textarea>\n x</textarea>",
+        "css": "textarea { color: red; }",
+        "result": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" \"http://www.w3.org/TR/REC-html40/loose.dtd\">\n<html><body><textarea style=\"color: red;\">\n x</textarea></body></html>"
+    }
+]

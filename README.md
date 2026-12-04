@@ -21,6 +21,14 @@ documented scope.
 
 An unofficial Rust port of [tijsverkoyen/css-to-inline-styles](https://github.com/tijsverkoyen/CssToInlineStyles) v2.4.0. The upstream revision is pinned in `parity/packages.tsv`; each crate's README lists its contract.
 
+| Crate | Package | Ports |
+|---|---|---|
+| [`crates/css-to-inline-styles/`](crates/css-to-inline-styles) | php2rust-css-to-inline-styles | tijsverkoyen/css-to-inline-styles: all 46 upstream tests, and 142 `convert()` cases recorded from PHP 8.4.27 (`scripts/record.sh`) |
+
+**TEMPORARY:** the crate loads and saves HTML with twig-rs's `ext/dom`
+(php2rust-dom-html), by git rev, until that parser moves to
+php2rust-compatibility-tools; see the crate's README.
+
 ## Checks
 
 There is no hosted CI. Run every gate locally, from any directory:
