@@ -1,1 +1,5 @@
-# No non-Composer upstream sources.
+# Non-Composer upstream sources (the Composer package: parity/packages.tsv):
+# symfony/css-selector v8.1.6 (the version symfony-rs ports), which the
+# recorder loads with tijsverkoyen/css-to-inline-styles.
+# checkout	repository	tag or commit
+symfony/css-selector	https://github.com/symfony/css-selector.git	08e2905152a39cf3fd1745d83f8c483e258887d9
