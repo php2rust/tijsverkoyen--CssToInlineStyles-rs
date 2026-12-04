@@ -45,9 +45,7 @@ fn testNoXMLHeaderPresent() {
 #[test]
 fn testApplyNoStylesOnElement() {
     let (mut document, element) = create_element("a", "foo");
-    css_to_inline_styles()
-        .inline_css_on_element(&mut document, element, &[])
-        .unwrap();
+    css_to_inline_styles().inline_css_on_element(&mut document, element, &[]);
 
     assert_eq!(save(document, element), "<a>foo</a>");
 }
@@ -55,13 +53,11 @@ fn testApplyNoStylesOnElement() {
 #[test]
 fn testApplyBasicStylesOnElement() {
     let (mut document, element) = create_element("a", "foo");
-    css_to_inline_styles()
-        .inline_css_on_element(
-            &mut document,
-            element,
-            &[Property::new("padding", "5px", None)],
-        )
-        .unwrap();
+    css_to_inline_styles().inline_css_on_element(
+        &mut document,
+        element,
+        &[Property::new("padding", "5px", None)],
+    );
 
     assert_eq!(
         save(document, element),
@@ -76,19 +72,17 @@ fn testApplyBasicStylesOnElementWithInlineStyles() {
         element,
         Attribute {
             name: "style".to_owned(),
-            value: Some("color: green; border: 1px;".to_owned()),
+            value: Some(b"color: green; border: 1px;".to_vec()),
         },
     );
-    css_to_inline_styles()
-        .inline_css_on_element(
-            &mut document,
-            element,
-            &[
-                Property::new("border-bottom", "5px", None),
-                Property::new("border", "2px", None),
-            ],
-        )
-        .unwrap();
+    css_to_inline_styles().inline_css_on_element(
+        &mut document,
+        element,
+        &[
+            Property::new("border-bottom", "5px", None),
+            Property::new("border", "2px", None),
+        ],
+    );
 
     assert_eq!(
         save(document, element),

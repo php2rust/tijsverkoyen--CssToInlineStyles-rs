@@ -1,4 +1,4 @@
-//! `DOMXPath::query()` with no context node, over an ext/dom
+//! `DOMXPath::query()` with no context node, over a php2rust-dom-html
 //! [`Document`]: the tree seen as XPath 1.0's data model for the
 //! xpath-eval crate, which parses and evaluates the expression.
 //!
@@ -156,10 +156,15 @@ impl<'t> xpath_eval::Node<'t> for Node<'t, '_> {
     fn string_value(self) -> String {
         let doc = self.tree.doc;
         if let Some(i) = self.attribute {
+            // The values queried are the loaded document's, which the
+            // parser keeps as UTF-8: only the `style` values written after
+            // every query can hold other bytes, so nothing is replaced.
             return doc
                 .attributes(self.id)
                 .get(i)
-                .map_or_else(String::new, |a| a.value().to_owned());
+                .map_or_else(String::new, |a| {
+                    String::from_utf8_lossy(a.value()).into_owned()
+                });
         }
         match doc.kind(self.id) {
             Kind::Comment(s) => s.clone(),

@@ -26,16 +26,14 @@ assert!(html.ends_with(b"<body><p style=\"color: red;\">foo</p></body></html>"))
 for 142 `convert()` calls (`scripts/record.sh`): 64 selectors over one page
 (every XPath construct symfony/css-selector writes, and selectors it
 rejects), the cascade, the CSS clean-up, and HTML that libxml repairs or
-keeps (doctypes, comments, scripts, tables, entities, encodings). All but
-one match; see "Not supported".
+keeps (doctypes, comments, scripts, tables, entities, encodings). All
+match, CSS bytes that are not UTF-8 included (php2rust-dom-html keeps
+attribute values as bytes, as libxml does).
 
 ## Dependencies
 
-- **php2rust-dom-html** (`DOMDocument::loadHTML()`, `saveHTML()`,
-  `saveHTML($node)`, `removeChild()`): **TEMPORARY** — from twig-rs's
-  `ext/dom` by git rev, until the HTML parser moves to
-  php2rust-compatibility-tools; this crate then depends on it there, at
-  the shared compatibility-tools rev.
+- **php2rust-dom-html** (compatibility-tools: `DOMDocument::loadHTML()`,
+  `saveHTML()`, `saveHTML($node)`, `removeChild()`).
 - **symfony-css-selector** (symfony-rs): `CssSelectorConverter::toXPath()`
   and `Specificity`.
 - **php2rust-regex** (compatibility-tools): the `preg_*` patterns.
@@ -58,12 +56,5 @@ the expressions symfony/css-selector writes (`descendant-or-self::`,
 
 ## Not supported
 
-- CSS with bytes that are not UTF-8 in a declaration that reaches a
-  `style` attribute: PHP writes the bytes as they are, which
-  php2rust-dom-html's `String` attribute values cannot hold;
-  `convert()` returns [`Error::NonUtf8Style`] instead of other output.
-  Pending (the owner's decision): when the parser moves to
-  php2rust-compatibility-tools, its attribute values become bytes, and
-  this case then matches PHP (`tests/convert.rs` drops it from `REFUSED`).
 - HTML that php2rust-dom-html refuses to load ([`Error::UnsupportedHtml`];
   none after `mb_encode_numericentity()`, which leaves only ASCII).

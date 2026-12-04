@@ -3,13 +3,10 @@ members = ["crates/*"]
 resolver = "3"
 
 [workspace.dependencies]
-php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "47d3b82fc0d0bde713ac90e853d373c3d00f2808" }
-# TEMPORARY: DOMDocument::loadHTML()/saveHTML() from twig-rs's ext/dom, by
-# git rev, until the HTML parser moves to php2rust-compatibility-tools;
-# then this points at compatibility-tools at the shared rev.
-php-dom-html = { package = "php2rust-dom-html", git = "https://github.com/php2rust/twigphp--Twig-rs", rev = "fb0f59fec52f97313c28232c1e831f480d5676c4" }
-symfony-css-selector = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "15104f15c0e1628b6ebcb8e2807cafc988f8ffb2" }
-# DOMXPath::query(): XPath 1.0 over the ext/dom tree (README, "XPath").
+php-pcre = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "de8a1f2e478d2f7f24d404535b826650a0827d7f" }
+php-dom-html = { package = "php2rust-dom-html", git = "https://github.com/php2rust/compatibility-tools", rev = "de8a1f2e478d2f7f24d404535b826650a0827d7f" }
+symfony-css-selector = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "5984e8b613a6150d8b53ba06dbf0e9677bb37ba6" }
+# DOMXPath::query(): XPath 1.0 over the php2rust-dom-html tree (README, "XPath").
 xpath-eval = "0.4.0"
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as
