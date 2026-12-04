@@ -62,5 +62,8 @@ the expressions symfony/css-selector writes (`descendant-or-self::`,
   `style` attribute: PHP writes the bytes as they are, which
   php2rust-dom-html's `String` attribute values cannot hold;
   `convert()` returns [`Error::NonUtf8Style`] instead of other output.
+  Pending (the owner's decision): when the parser moves to
+  php2rust-compatibility-tools, its attribute values become bytes, and
+  this case then matches PHP (`tests/convert.rs` drops it from `REFUSED`).
 - HTML that php2rust-dom-html refuses to load ([`Error::UnsupportedHtml`];
   none after `mb_encode_numericentity()`, which leaves only ASCII).
