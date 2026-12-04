@@ -38,9 +38,6 @@ pub enum Error {
     /// The HTML holds a construct php2rust-dom-html does not load as
     /// libxml would.
     UnsupportedHtml,
-    /// A `style` attribute would get bytes that are not UTF-8, which
-    /// php2rust-dom-html's tree cannot hold.
-    NonUtf8Style,
 }
 
 impl fmt::Display for Error {
@@ -50,7 +47,6 @@ impl fmt::Display for Error {
             Self::EmptyDocument => "Failed to get HTML from empty document.",
             Self::Specificity => "Failed to calculate specificity based on selector.",
             Self::UnsupportedHtml => "this HTML is not supported by php2rust-dom-html",
-            Self::NonUtf8Style => "a style attribute that is not UTF-8 is not supported",
         })
     }
 }
@@ -61,7 +57,7 @@ impl Error {
         match self {
             Self::EmptyHtml => Some("ValueError"),
             Self::EmptyDocument | Self::Specificity => Some("RuntimeException"),
-            Self::UnsupportedHtml | Self::NonUtf8Style => None,
+            Self::UnsupportedHtml => None,
         }
     }
 }
@@ -107,7 +103,7 @@ impl CssToInlineStyles {
             rules = processor.get_rules(css, rules)?;
         }
 
-        self.inline(&mut document, rules)?;
+        self.inline(&mut document, rules);
 
         get_html_from_document(&mut document)
     }
@@ -115,19 +111,15 @@ impl CssToInlineStyles {
     /// `inlineCssOnElement($element, $properties)`: the element's `style`
     /// set to `properties` (the last of each name, in the position of its
     /// first) not already in it, followed by its own declarations; nothing
-    /// changes for no properties.
-    ///
-    /// # Errors
-    ///
-    /// [`Error::NonUtf8Style`].
+    /// changes for no properties. The value is bytes, as PHP's is.
     pub fn inline_css_on_element(
         &self,
         document: &mut Document,
         element: NodeId,
         properties: &[Property],
-    ) -> Result<(), Error> {
+    ) {
         if properties.is_empty() {
-            return Ok(());
+            return;
         }
 
         let mut inline_properties = Vec::new();
@@ -150,15 +142,13 @@ impl CssToInlineStyles {
             .chain(&inline_properties)
             .map(Property::to_bytes)
             .collect();
-        let style = String::from_utf8(rules.join(&b' ')).map_err(|_| Error::NonUtf8Style)?;
         document.set_attribute(
             element,
             Attribute {
                 name: "style".to_owned(),
-                value: Some(style),
+                value: Some(rules.join(&b' ')),
             },
         );
-        Ok(())
     }
 
     /// `getInlineStyles($element)`: the declarations of its `style`
@@ -168,19 +158,16 @@ impl CssToInlineStyles {
         let processor = PropertyProcessor::new();
         let style = document
             .attribute(element, "style")
-            .map_or("", Attribute::value);
-        processor.convert_array_to_objects(
-            &processor.split_into_separate_properties(style.as_bytes()),
-            None,
-        )
+            .map_or(&[][..], Attribute::value);
+        processor.convert_array_to_objects(&processor.split_into_separate_properties(style), None)
     }
 
     /// `inline()`: the rules by specificity, then order; each element
     /// selected gets the declarations that win, then they are inlined in
     /// the order the elements were first selected.
-    fn inline(&self, document: &mut Document, mut rules: Vec<Rule>) -> Result<(), Error> {
+    fn inline(&self, document: &mut Document, mut rules: Vec<Rule>) {
         if rules.is_empty() {
-            return Ok(());
+            return;
         }
 
         // SplObjectStorage: the elements in the order they were added.
@@ -210,9 +197,8 @@ impl CssToInlineStyles {
         }
 
         for (element, properties) in &property_storage {
-            self.inline_css_on_element(document, *element, properties)?;
+            self.inline_css_on_element(document, *element, properties);
         }
-        Ok(())
     }
 }
 

@@ -27,11 +27,6 @@ fn bytes(value: &Value) -> Option<Vec<u8>> {
     }
 }
 
-/// Cases this port refuses (README, "Not supported"): PHP writes CSS bytes
-/// that are not UTF-8 into the `style` attribute as they are, which
-/// php2rust-dom-html's `String` values cannot hold.
-const REFUSED: &[&str] = &["invalid UTF-8 css"];
-
 #[test]
 fn convert_matches_php() {
     let cases: Vec<Value> = serde_json::from_str(include_str!("data/convert.json")).unwrap();
@@ -51,13 +46,6 @@ fn convert_matches_php() {
             || Err(case["error"].as_str().unwrap().to_owned()),
             |r| Ok(bytes(r).unwrap()),
         );
-        if REFUSED.contains(&name) {
-            assert!(
-                matches!(&got, Err(e) if e.starts_with("refused: ")),
-                "{name} is no longer refused: {got:?}"
-            );
-            continue;
-        }
         if got != expected {
             failures.push(format!(
                 "{name}:\n  php:  {:?}\n  rust: {:?}",
