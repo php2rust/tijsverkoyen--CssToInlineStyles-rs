@@ -1,1 +1,13 @@
 # rust file	package	upstream path	reference
+crates/css-to-inline-styles/src/css.rs	tijsverkoyen/css-to-inline-styles	src/Css/Processor.php	f0292ccf0ec75843d65027214426b6b163b48b41
+crates/css-to-inline-styles/src/lib.rs	tijsverkoyen/css-to-inline-styles	src/CssToInlineStyles.php	f0292ccf0ec75843d65027214426b6b163b48b41
+crates/css-to-inline-styles/src/property.rs	tijsverkoyen/css-to-inline-styles	src/Css/Property/Property.php	f0292ccf0ec75843d65027214426b6b163b48b41
+crates/css-to-inline-styles/src/property.rs	tijsverkoyen/css-to-inline-styles	src/Css/Property/Processor.php	f0292ccf0ec75843d65027214426b6b163b48b41
+crates/css-to-inline-styles/src/rule.rs	tijsverkoyen/css-to-inline-styles	src/Css/Rule/Rule.php	f0292ccf0ec75843d65027214426b6b163b48b41
+crates/css-to-inline-styles/src/rule.rs	tijsverkoyen/css-to-inline-styles	src/Css/Rule/Processor.php	f0292ccf0ec75843d65027214426b6b163b48b41
+crates/css-to-inline-styles/tests/css_processor_test.rs	tijsverkoyen/css-to-inline-styles	tests/Css/ProcessorTest.php	f0292ccf0ec75843d65027214426b6b163b48b41
+crates/css-to-inline-styles/tests/css_to_inline_styles_test.rs	tijsverkoyen/css-to-inline-styles	tests/CssToInlineStylesTest.php	f0292ccf0ec75843d65027214426b6b163b48b41
+crates/css-to-inline-styles/tests/property_processor_test.rs	tijsverkoyen/css-to-inline-styles	tests/Css/Property/ProcessorTest.php	f0292ccf0ec75843d65027214426b6b163b48b41
+crates/css-to-inline-styles/tests/property_test.rs	tijsverkoyen/css-to-inline-styles	tests/Css/Property/PropertyTest.php	f0292ccf0ec75843d65027214426b6b163b48b41
+crates/css-to-inline-styles/tests/rule_processor_test.rs	tijsverkoyen/css-to-inline-styles	tests/Css/Rule/ProcessorTest.php	f0292ccf0ec75843d65027214426b6b163b48b41
+crates/css-to-inline-styles/tests/rule_test.rs	tijsverkoyen/css-to-inline-styles	tests/Css/Rule/RuleTest.php	f0292ccf0ec75843d65027214426b6b163b48b41

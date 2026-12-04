@@ -1,0 +1,7 @@
+# tijsverkoyen/css-to-inline-styles at f0292ccf0ec75843d65027214426b6b163b48b41: upstream file	classes	code lines	status	rust files
+src/Css/Processor.php	Processor	38	ported	crates/css-to-inline-styles/src/css.rs
+src/Css/Property/Processor.php	Processor	69	ported	crates/css-to-inline-styles/src/property.rs
+src/Css/Property/Property.php	Property	38	ported	crates/css-to-inline-styles/src/property.rs
+src/Css/Rule/Processor.php	Processor	101	ported	crates/css-to-inline-styles/src/rule.rs
+src/Css/Rule/Rule.php	Rule	33	ported	crates/css-to-inline-styles/src/rule.rs
+src/CssToInlineStyles.php	CssToInlineStyles	148	ported	crates/css-to-inline-styles/src/lib.rs
