@@ -111,12 +111,12 @@ dependencies = [
 [[package]]
 name = "php2rust-dom-html"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?rev=de8a1f2e478d2f7f24d404535b826650a0827d7f#de8a1f2e478d2f7f24d404535b826650a0827d7f"
+source = "git+https://github.com/php2rust/compatibility-tools?rev=fa1e3bd181f85e1565be2d8310bae5ca0fda4d01#fa1e3bd181f85e1565be2d8310bae5ca0fda4d01"
 
 [[package]]
 name = "php2rust-regex"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?rev=de8a1f2e478d2f7f24d404535b826650a0827d7f#de8a1f2e478d2f7f24d404535b826650a0827d7f"
+source = "git+https://github.com/php2rust/compatibility-tools?rev=fa1e3bd181f85e1565be2d8310bae5ca0fda4d01#fa1e3bd181f85e1565be2d8310bae5ca0fda4d01"
 dependencies = [
  "fancy-regex",
 ]
