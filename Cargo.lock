@@ -124,7 +124,7 @@ dependencies = [
 [[package]]
 name = "php2rust-value"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?rev=de8a1f2e478d2f7f24d404535b826650a0827d7f#de8a1f2e478d2f7f24d404535b826650a0827d7f"
+source = "git+https://github.com/php2rust/compatibility-tools?rev=fa1e3bd181f85e1565be2d8310bae5ca0fda4d01#fa1e3bd181f85e1565be2d8310bae5ca0fda4d01"
 dependencies = [
  "jiff",
 ]
@@ -236,7 +236,7 @@ dependencies = [
 [[package]]
 name = "symfony-css-selector"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/symfony--symfony-rs?rev=5984e8b613a6150d8b53ba06dbf0e9677bb37ba6#5984e8b613a6150d8b53ba06dbf0e9677bb37ba6"
+source = "git+https://github.com/php2rust/symfony--symfony-rs?rev=8c31f1fb199a8707bb6a95bd12a2384c09b62f17#8c31f1fb199a8707bb6a95bd12a2384c09b62f17"
 dependencies = [
  "php2rust-value",
  "regex",
