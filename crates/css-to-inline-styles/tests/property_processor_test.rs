@@ -3,7 +3,7 @@
 //!
 //! Upstream: tijsverkoyen/css-to-inline-styles tests/Css/Property/ProcessorTest.php
 
-use php2rust_css_to_inline_styles::property::{Processor, Property};
+use php2rs_tijsverkoyen_css_to_inline_styles::property::{Processor, Property};
 
 const BASE64: &str = "R0lGODlhEAAQAMQAAORHHOVSKudfOulrSOp3WOyDZu6QdvCchPGolfO0o/XBs/fNwfjZ0frl3/zy7////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAkAABAALAAAAAAQABAAAAVVICSOZGlCQAosJ6mu7fiyZeKqNKToQGDsM8hBADgUXoGAiqhSvp5QAnQKGIgUhwFUYLCVDFCrKUE1lBavAViFIDlTImbKC5Gm2hB0SlBCBMQiB0UjIQA7";
 

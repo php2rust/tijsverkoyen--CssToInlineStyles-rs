@@ -6,7 +6,7 @@
 use std::cmp::Ordering;
 use std::sync::LazyLock;
 
-use php_pcre::Pcre;
+use php2rs_compatibility_tools::regex::Pcre;
 use symfony_css_selector::node::Specificity;
 
 use crate::Error;

@@ -3,9 +3,9 @@
 //!
 //! Upstream: tijsverkoyen/css-to-inline-styles tests/CssToInlineStylesTest.php
 
-use php2rust_css_to_inline_styles::CssToInlineStyles;
-use php2rust_css_to_inline_styles::php_dom_html::{self, Attribute, Document, Kind};
-use php2rust_css_to_inline_styles::property::Property;
+use php2rs_tijsverkoyen_css_to_inline_styles::CssToInlineStyles;
+use php2rs_tijsverkoyen_css_to_inline_styles::php_dom_html::{self, Attribute, Document, Kind};
+use php2rs_tijsverkoyen_css_to_inline_styles::property::Property;
 
 use crate::{strip_tags, trim};
 

@@ -123,7 +123,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 [[package]]
 name = "php2rs-compatibility-tools"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#7b58be89e47408dbceb5434ae9f0228c899d1302"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#b9ed6a2a93347ab1ccbfdb7f76e178bba218cea9"
 dependencies = [
  "fancy-regex",
  "getrandom",
@@ -131,36 +131,26 @@ dependencies = [
 ]
 
 [[package]]
-name = "php2rust-css-to-inline-styles"
-version = "0.1.0"
+name = "php2rs-tijsverkoyen-css-to-inline-styles"
+version = "0.1.0+2.4.0"
 dependencies = [
- "php2rust-dom-html",
- "php2rust-regex",
+ "php2rs-compatibility-tools",
  "serde_json",
  "symfony-css-selector",
  "xpath-eval",
 ]
 
 [[package]]
-name = "php2rust-dom-html"
+name = "php2rust-css-to-inline-styles"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#7b58be89e47408dbceb5434ae9f0228c899d1302"
 dependencies = [
- "php2rs-compatibility-tools",
-]
-
-[[package]]
-name = "php2rust-regex"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#7b58be89e47408dbceb5434ae9f0228c899d1302"
-dependencies = [
- "php2rs-compatibility-tools",
+ "php2rs-tijsverkoyen-css-to-inline-styles",
 ]
 
 [[package]]
 name = "php2rust-value"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#7b58be89e47408dbceb5434ae9f0228c899d1302"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#b9ed6a2a93347ab1ccbfdb7f76e178bba218cea9"
 dependencies = [
  "php2rs-compatibility-tools",
 ]

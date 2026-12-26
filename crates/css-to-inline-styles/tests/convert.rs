@@ -4,9 +4,10 @@
 //!
 //! Upstream: none
 
-use std::str;
+use std::path::Path;
+use std::{fs, str};
 
-use php2rust_css_to_inline_styles::CssToInlineStyles;
+use php2rs_tijsverkoyen_css_to_inline_styles::CssToInlineStyles;
 use serde_json::Value;
 
 /// A recorded string: JSON text, or `{"hex": ...}` for bytes that are
@@ -29,11 +30,27 @@ fn bytes(value: &Value) -> Option<Vec<u8>> {
 
 #[test]
 fn convert_matches_php() {
-    let cases: Vec<Value> = serde_json::from_str(include_str!("data/convert.json")).unwrap();
+    compare("convert.json");
+}
+
+/// Generated pages and style sheets (`oracle/recorders/convert_generated.php`).
+#[test]
+fn generated_pages_match_php() {
+    compare("convert_generated.json");
+}
+
+fn compare(file: &str) {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("tests/data")
+        .join(file);
+    let cases: Vec<Value> = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
     let converter = CssToInlineStyles::new();
     let mut failures = Vec::new();
     for case in &cases {
-        let name = case["name"].as_str().unwrap();
+        let name = case["name"].as_str().map_or_else(
+            || format!("{}\n  css:  {}", case["html"], case["css"]),
+            str::to_owned,
+        );
         let html = bytes(&case["html"]).unwrap();
         let css = bytes(&case["css"]);
         let got = match converter.convert(&html, css.as_deref()) {

@@ -3,8 +3,8 @@
 //!
 //! Upstream: tijsverkoyen/css-to-inline-styles tests/Css/Rule/ProcessorTest.php
 
-use php2rust_css_to_inline_styles::Specificity;
-use php2rust_css_to_inline_styles::rule::Processor;
+use php2rs_tijsverkoyen_css_to_inline_styles::Specificity;
+use php2rs_tijsverkoyen_css_to_inline_styles::rule::Processor;
 
 /// The assertions on `convertToObjects($css, 1)` of one rule.
 fn assert_rule(css: &str, selector: &str, properties: &[(&str, &str)]) {

@@ -1,10 +1,17 @@
 [package]
-name = "php2rust-css-to-inline-styles"
-version = "0.1.0"
+name = "php2rs-tijsverkoyen-css-to-inline-styles"
+# This crate's own version, then the version of tijsverkoyen/css-to-inline-styles it ports.
+version = "0.1.0+2.4.0"
 edition = "2024"
 license = "BSD-3-Clause"
+# Not published before the owner's decision.
 publish = false
-description = "Port of tijsverkoyen/css-to-inline-styles: CSS rules inlined into style attributes"
+description = "Port of tijsverkoyen/css-to-inline-styles to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/tijsverkoyen--CssToInlineStyles-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "css", "email", "html"]
+include = ["/src", "/README.md", "/LICENSE*", "/NOTICE*"]
 # The integration tests build as one binary (tests/main.rs) instead of one
 # per file: one link and one set of build artifacts.
 autotests = false
@@ -14,8 +21,7 @@ name = "integration"
 path = "tests/main.rs"
 
 [dependencies]
-php-dom-html = { workspace = true }
-php-pcre = { workspace = true }
+php2rs-compatibility-tools = { workspace = true, features = ["dom-html", "regex"] }
 symfony-css-selector = { workspace = true }
 xpath-eval = { workspace = true }
 
