@@ -4,7 +4,7 @@
 
 use std::sync::LazyLock;
 
-use php_pcre::Pcre;
+use php2rs_compatibility_tools::regex::Pcre;
 
 /// A constant `preg_*` pattern, compiled once; `None` if it did not
 /// compile, which the callers treat as PHP treats a failed `preg_*` call.

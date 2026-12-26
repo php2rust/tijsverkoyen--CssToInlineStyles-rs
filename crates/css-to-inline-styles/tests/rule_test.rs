@@ -3,9 +3,9 @@
 //!
 //! Upstream: tijsverkoyen/css-to-inline-styles tests/Css/Rule/RuleTest.php
 
-use php2rust_css_to_inline_styles::Specificity;
-use php2rust_css_to_inline_styles::property::Property;
-use php2rust_css_to_inline_styles::rule::Rule;
+use php2rs_tijsverkoyen_css_to_inline_styles::Specificity;
+use php2rs_tijsverkoyen_css_to_inline_styles::property::Property;
+use php2rs_tijsverkoyen_css_to_inline_styles::rule::Rule;
 
 #[test]
 fn testGetters() {

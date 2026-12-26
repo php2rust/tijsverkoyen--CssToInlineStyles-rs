@@ -3,8 +3,8 @@
 //!
 //! Upstream: tijsverkoyen/css-to-inline-styles tests/Css/ProcessorTest.php
 
-use php2rust_css_to_inline_styles::css::Processor;
-use php2rust_css_to_inline_styles::rule::Rule;
+use php2rs_tijsverkoyen_css_to_inline_styles::css::Processor;
+use php2rs_tijsverkoyen_css_to_inline_styles::rule::Rule;
 
 fn get_rules(css: &str) -> Vec<Rule> {
     Processor::new()

@@ -1,4 +1,4 @@
-# php2rust-css-to-inline-styles
+# php2rs-tijsverkoyen-css-to-inline-styles
 
 A port of [tijsverkoyen/css-to-inline-styles](https://github.com/tijsverkoyen/CssToInlineStyles)
 v2.4.0 (`f0292ccf`): the rules of a style sheet, and of the HTML's
@@ -7,7 +7,7 @@ they select. BSD 3-Clause; upstream copyright Tijs Verkoyen. Unofficial,
 not affiliated with or endorsed by its authors.
 
 ```rust
-use php2rust_css_to_inline_styles::CssToInlineStyles;
+use php2rs_tijsverkoyen_css_to_inline_styles::CssToInlineStyles;
 
 let html = CssToInlineStyles::new()
     .convert(b"<p>foo</p>", Some(b"p { color: red; }"))
@@ -27,34 +27,34 @@ for 142 `convert()` calls (`scripts/record.sh`): 64 selectors over one page
 (every XPath construct symfony/css-selector writes, and selectors it
 rejects), the cascade, the CSS clean-up, and HTML that libxml repairs or
 keeps (doctypes, comments, scripts, tables, entities, encodings). All
-match, CSS bytes that are not UTF-8 included (php2rust-dom-html keeps
-attribute values as bytes, as libxml does).
+match, CSS bytes that are not UTF-8 included (`dom_html` keeps
+attribute values as bytes, as libxml does). `tests/data/convert_generated.json` holds 400
+generated pages with generated style sheets.
 
 ## Dependencies
 
-- **php2rust-dom-html** (compatibility-tools: `DOMDocument::loadHTML()`,
+- **`dom_html`** (php2rs-compatibility-tools: `DOMDocument::loadHTML()`,
   `saveHTML()`, `saveHTML($node)`, `removeChild()`).
 - **symfony-css-selector** (symfony-rs): `CssSelectorConverter::toXPath()`
   and `Specificity`.
-- **php2rust-regex** (compatibility-tools): the `preg_*` patterns.
+- **`regex`** (php2rs-compatibility-tools): the `preg_*` patterns.
 - **xpath-eval**: `DOMXPath::query()`, see below.
 
 ## XPath
 
 `DOMXPath::query()` runs libxml's XPath 1.0 engine on the libxml tree.
-The port needs an XPath 1.0 evaluator over php2rust-dom-html's tree, for
+The port needs an XPath 1.0 evaluator over `dom_html`'s tree, for
 the expressions symfony/css-selector writes (`descendant-or-self::`,
 `following-sibling::`, `contains(concat(' ', normalize-space(@class), ' '),
 ...)`, `count(preceding-sibling::*)`, `lang()`, `starts-with()`, `name()`).
 
 | Crate | Approach | Verdict |
 |---|---|---|
-| [xpath-eval](https://crates.io/crates/xpath-eval) 0.4 (MIT, no dependencies) | XPath 1.0 (the whole core function library) over a `Node` trait the caller implements on its own tree | **Chosen.** A small trait (`kind`, `parent`, `children`, `attributes`, `expanded_name`, `string_value`, `document_order`) over php2rust-dom-html's tree (`src/xpath.rs`); all 64 recorded selectors give libxml's elements. |
+| [xpath-eval](https://crates.io/crates/xpath-eval) 0.4 (MIT, no dependencies) | XPath 1.0 (the whole core function library) over a `Node` trait the caller implements on its own tree | **Chosen.** A small trait (`kind`, `parent`, `children`, `attributes`, `expanded_name`, `string_value`, `document_order`) over `dom_html`'s tree (`src/xpath.rs`); all 64 recorded selectors give libxml's elements. |
 | [servo-xpath](https://crates.io/crates/servo-xpath) 0.8 (MPL-2.0) | Servo's XPath 1.0 over `Dom`/`Node`/`Element`/`Document`/`Attribute` traits | Works on a caller's tree too, but the traits follow Servo's DOM (markup5ever names, a script context) and it brings servo-malloc-size-of and markup5ever. |
-| compatibility-tools' php2rust-dom (`xpath.rs`) | The location paths Symfony's XML loaders use, over its own XML tree | Too small: no functions or other axes, and an XML tree, not the HTML one. |
+| compatibility-tools' `dom` (`xpath.rs`) | The location paths Symfony's XML loaders use, over its own XML tree | Too small: no functions or other axes, and an XML tree, not the HTML one. |
 | sxd-xpath, xee-xpath, oxml, anyxml, xrust | Each over its own document type (xee-xpath: XPath 3.1 on xot) | The HTML tree would have to be copied into another tree, and sxd-xpath has had no release since 2018. |
 
-## Not supported
+## Differences
 
-- HTML that php2rust-dom-html refuses to load ([`Error::UnsupportedHtml`];
-  none after `mb_encode_numericentity()`, which leaves only ASCII).
+See [docs/differences.md](https://github.com/php2rust/tijsverkoyen--CssToInlineStyles-rs/blob/main/docs/differences.md).

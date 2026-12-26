@@ -12,6 +12,7 @@
 mod convert;
 mod css_processor_test;
 mod css_to_inline_styles_test;
+mod differences_test;
 mod property_processor_test;
 mod property_test;
 mod rule_processor_test;

@@ -3,7 +3,7 @@
 //! attributes of the elements they select.
 //!
 //! The HTML is loaded and saved as PHP's `DOMDocument::loadHTML()` and
-//! `saveHTML()` do on libxml2 2.9.14 (php2rust-dom-html), the selectors are
+//! `saveHTML()` do on libxml2 2.9.14 (dom-html), the selectors are
 //! translated by symfony-css-selector and the XPath is evaluated by the
 //! xpath-eval crate ([`xpath`]).
 //!
@@ -17,8 +17,8 @@ mod xpath;
 
 use std::{error, fmt};
 
-pub use php_dom_html;
-use php_dom_html::{Attribute, Document, LoadError, NodeId};
+pub use php2rs_compatibility_tools::dom_html as php_dom_html;
+use php2rs_compatibility_tools::dom_html::{Attribute, Document, LoadError, NodeId};
 use symfony_css_selector::CssSelectorConverter;
 pub use symfony_css_selector::node::Specificity;
 
@@ -35,7 +35,7 @@ pub enum Error {
     EmptyDocument,
     /// `preg_match_all()` failed on a selector: `RuntimeException`.
     Specificity,
-    /// The HTML holds a construct php2rust-dom-html does not load as
+    /// The HTML holds a construct dom-html does not load as
     /// libxml would.
     UnsupportedHtml,
 }
@@ -46,7 +46,7 @@ impl fmt::Display for Error {
             Self::EmptyHtml => LoadError::MESSAGE,
             Self::EmptyDocument => "Failed to get HTML from empty document.",
             Self::Specificity => "Failed to calculate specificity based on selector.",
-            Self::UnsupportedHtml => "this HTML is not supported by php2rust-dom-html",
+            Self::UnsupportedHtml => "this HTML is not supported by dom-html",
         })
     }
 }

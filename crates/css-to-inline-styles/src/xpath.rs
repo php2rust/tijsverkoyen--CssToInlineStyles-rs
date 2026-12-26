@@ -1,4 +1,4 @@
-//! `DOMXPath::query()` with no context node, over a php2rust-dom-html
+//! `DOMXPath::query()` with no context node, over a dom-html
 //! [`Document`]: the tree seen as XPath 1.0's data model for the
 //! xpath-eval crate, which parses and evaluates the expression.
 //!
@@ -8,10 +8,11 @@
 //!
 //! Upstream: none
 
+use std::cell::Cell;
 use std::cmp::Ordering;
 use std::{iter, str};
 
-use php_dom_html::{Document, Kind, NodeId};
+use php2rs_compatibility_tools::dom_html::{Document, Kind, NodeId};
 use xpath_eval::{EvaluationContext, ExpandedName, NodeKind, Value};
 
 /// A document with each node's position in document order.
@@ -190,8 +191,23 @@ pub fn query_elements(doc: &Document, expression: &[u8]) -> Option<Vec<NodeId>> 
     let expression = str::from_utf8(expression).ok()?;
     let expr = xpath_eval::parse(expression).ok()?;
     let tree = Tree::new(doc);
-    let context = EvaluationContext::new(Node::at(&tree, 0));
-    let Value::NodeSet(nodes) = xpath_eval::evaluate(&expr, &context).ok()? else {
+    // libxml stops at a prefix that is not registered, when it comes to
+    // the name test ("Undefined namespace prefix").
+    let undefined = Cell::new(false);
+    let namespaces = |prefix: &str| {
+        if prefix == "xml" {
+            return Some("http://www.w3.org/XML/1998/namespace".to_owned());
+        }
+        undefined.set(true);
+        None
+    };
+    let mut context = EvaluationContext::new(Node::at(&tree, 0));
+    context.namespaces = Some(&namespaces);
+    let value = xpath_eval::evaluate(&expr, &context).ok()?;
+    if undefined.get() {
+        return None;
+    }
+    let Value::NodeSet(nodes) = value else {
         return Some(Vec::new());
     };
     Some(
