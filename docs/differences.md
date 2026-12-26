@@ -9,7 +9,7 @@ Review: tests and source compared with the PHP source on 2026-12-26
 results as PHP. In the review, 30,000 more generated pages with style sheets were compared with
 PHP on libxml2 2.9.14; they are not in the repository. They gave no difference that is not in
 this list.
-Not yet approved by the owner.
+Approved by the owner on 2026-12-26.
 
 | No. | In PHP | In this port | Reason | Test |
 |---|---|---|---|---|
